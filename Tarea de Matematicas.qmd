@@ -1,0 +1,1177 @@
+## Ejercicio 1
+
+Calcular $\dfrac{10!}{7!\,3!}$
+
+Se calcula cada factorial y se divide el numerador entre el producto del denominador.
+
+```{python}
+from math import factorial
+
+resultado = factorial(10) // (factorial(7) * factorial(3))
+print("Resultado:", resultado)
+```
+
+**Respuesta:** 120
+
+## Ejercicio 2
+
+Calcular cada una de las siguientes expresiones:
+
+$$\text{a) } \frac{230!}{10!\,220!} \qquad \text{b) } \frac{150!}{115!\,20!} \qquad \text{c) } \frac{542!-539!}{537!}$$
+
+Python maneja enteros de cualquier tamaño, así que los factoriales se calculan de forma exacta. En los incisos a) y b) el resultado se muestra en notación científica con 7 decimales.
+
+```{python}
+from math import factorial
+
+a = factorial(230) // (factorial(10) * factorial(220))
+b = factorial(150) // (factorial(115) * factorial(20))
+c = (factorial(542) - factorial(539)) // factorial(537)
+
+print(f"a) {a:.7E}")
+print(f"b) {b:.7E}")
+print(f"c) {c}")
+```
+
+**Respuestas:** a) 9.3615999E16, b) 8.0284002E55, c) 45915714792178
+
+## Ejercicio 3
+
+Evaluar $\dfrac{18!}{15!}$
+
+Al simplificar, $\dfrac{18!}{15!} = 18 \cdot 17 \cdot 16$.
+
+```{python}
+from math import factorial
+
+resultado = factorial(18) // factorial(15)
+print("Resultado:", resultado)
+```
+
+**Respuesta:** 4896
+
+## Ejercicio 4
+
+Las placas de automóvil de un país tienen 2 números, seguidos de 3 letras y luego 2 números. ¿Cuántas placas diferentes son posibles, si se permite repetir letras y números?
+
+Por el principio multiplicativo, cada número tiene 10 opciones y cada letra tiene 26 (alfabeto inglés):
+
+$$10^2 \cdot 26^3 \cdot 10^2$$
+
+```{python}
+numeros = 10
+letras = 26
+
+placas = numeros**2 * letras**3 * numeros**2
+print("Placas posibles:", placas)
+```
+
+**Respuesta:** 175760000
+
+## Ejercicio 5
+
+Un examen de verdadero o falso tiene 24 preguntas. ¿De cuántas maneras diferentes se puede contestar?
+
+Cada pregunta tiene 2 opciones y las respuestas son independientes, así que hay $2^{24}$ maneras.
+
+```{python}
+maneras = 2**24
+print("Maneras de contestar:", maneras)
+```
+
+**Respuesta:** 16777216
+
+## Ejercicio 6
+
+821 tenistas juegan un torneo de eliminación. En cada ronda se forman parejas al azar y, si el número de jugadores es impar, uno descansa. ¿Cuántos partidos se juegan en total hasta tener un campeón?
+
+Cada partido elimina exactamente a un jugador. Para que quede un solo campeón hay que eliminar a $821 - 1 = 820$ jugadores, así que se juegan 820 partidos. El código lo comprueba simulando las rondas.
+
+```{python}
+jugadores = 821
+partidos = 0
+
+while jugadores > 1:
+    partidos_ronda = jugadores // 2
+    partidos += partidos_ronda
+    jugadores -= partidos_ronda
+
+print("Partidos totales:", partidos)
+```
+
+**Respuesta:** 820
+
+## Ejercicio 7
+
+En un restaurante hay 5 tipos de pasta y 2 tipos de salsa. ¿De cuántas maneras se puede pedir una pasta con una salsa?
+
+Opciones: A) 5, B) 20, C) 10, D) 7
+
+Por el principio multiplicativo, hay $5 \cdot 2$ combinaciones.
+
+```{python}
+pastas = 5
+salsas = 2
+
+print("Maneras de ordenar:", pastas * salsas)
+```
+
+**Respuesta:** C) 10
+
+## Ejercicio 8
+
+Michelle elige un cuadrado y un disco circular de las figuras mostradas (4 cuadrados: azul, verde, rojo y amarillo; 2 discos: azul y rojo). ¿De cuántas maneras puede elegir un cuadrado y un disco?
+
+Opciones: A) 6, B) 8, C) 4, D) 2
+
+Por el principio multiplicativo, hay $4 \cdot 2$ maneras.
+
+```{python}
+cuadrados = 4
+discos = 2
+
+print("Maneras de elegir:", cuadrados * discos)
+```
+
+**Respuesta:** B) 8
+
+## Ejercicio 9
+
+Un examen tiene ocho preguntas de verdadero o falso. Si se intenta contestar cada pregunta, ¿de cuántas maneras diferentes se puede contestar el examen?
+
+Cada pregunta tiene 2 opciones, así que hay $2^8$ maneras.
+
+```{python}
+maneras = 2**8
+print("Maneras de contestar:", maneras)
+```
+
+**Respuesta:** 256
+
+## Ejercicio 10
+
+Mike tiene 8 libros de matemáticas diferentes y 5 libros de ciencias de la computación diferentes, y quiere llenar 5 posiciones de un estante. Si las 2 primeras posiciones deben ser de libros de matemáticas y las últimas 3 de libros de computación, ¿de cuántas maneras se puede hacer?
+
+El orden importa y no se repiten libros, así que se usan permutaciones:
+
+$$P(8,2) \cdot P(5,3) = (8 \cdot 7) \cdot (5 \cdot 4 \cdot 3)$$
+
+```{python}
+from math import perm
+
+maneras = perm(8, 2) * perm(5, 3)
+print("Maneras:", maneras)
+```
+
+**Respuesta:** 3360
+
+## Ejercicio 11
+
+Una empresa tiene 4425 empleados. A cada uno se le dará un número de identificación formado por una letra seguida de 1 dígito.
+
+a)  ¿Cuántos números de identificación diferentes son posibles?
+
+b)  ¿Es posible dar a cada empleado un número diferente con este esquema?
+
+Por el principio multiplicativo hay $26 \cdot 10$ identificaciones posibles. Para que cada empleado tenga una distinta, ese total debe ser al menos 4425.
+
+```{python}
+empleados = 4425
+ids = 26 * 10
+
+print("Identificaciones posibles:", ids)
+print("¿Alcanzan para todos?", "Yes" if ids >= empleados else "No")
+```
+
+**Respuestas:** a) 260, b) No
+
+## Ejercicio 12
+
+Un dado justo de 6 caras se lanza 4 veces y se registra la secuencia de 4 números.
+
+a)  ¿Cuántas secuencias diferentes son posibles?
+
+b)  ¿Cuántas secuencias constan únicamente de números pares?
+
+c)  ¿Cuántas secuencias son posibles si el primer, el tercer y el cuarto número deben ser iguales?
+
+- 
+
+  a)  Cada lanzamiento tiene 6 resultados: $6^4$.
+
+- 
+
+  b)  Los pares son 2, 4 y 6, es decir 3 opciones por lanzamiento: $3^4$.
+
+- 
+
+  c)  El primer número se elige libremente (6 opciones) y el tercero y el cuarto quedan determinados; el segundo es libre (6 opciones): $6 \cdot 6$.
+
+```{python}
+a = 6**4
+b = 3**4
+c = 6 * 6
+
+print("a)", a)
+print("b)", b)
+print("c)", c)
+```
+
+**Respuestas:** a) 1296, b) 81, c) 36
+
+## Ejercicio 13
+
+¿De cuántas maneras un equipo de 25 jugadores de hockey puede elegir un capitán y dos capitanes alternos?
+
+El capitán se elige entre los 25 jugadores. Los dos alternos se eligen entre los 24 restantes y, como no importa el orden entre ellos, se usa una combinación:
+
+$$25 \cdot \binom{24}{2}$$
+
+```{python}
+from math import comb
+
+maneras = 25 * comb(24, 2)
+print("Maneras:", maneras)
+```
+
+**Respuesta:** 6900
+
+## Ejercicio 14
+
+Encontrar cuántos enteros positivos con exactamente cuatro dígitos decimales (entre 1000 y 9999, inclusive) cumplen cada propiedad:
+
+a)  son divisibles entre 7.
+
+b)  son divisibles entre 5 o entre 7 (o inclusivo).
+
+c)  son divisibles entre 5 pero no entre 7.
+
+d)  son divisibles entre 5.
+
+Se recorren todos los números de 1000 a 9999 y se cuentan los que cumplen cada condición. En b) se usa "o" inclusivo, y en c) los múltiplos de 5 que no son múltiplos de 7.
+
+```{python}
+numeros = range(1000, 10000)
+
+a = sum(1 for n in numeros if n % 7 == 0)
+b = sum(1 for n in numeros if n % 5 == 0 or n % 7 == 0)
+c = sum(1 for n in numeros if n % 5 == 0 and n % 7 != 0)
+d = sum(1 for n in numeros if n % 5 == 0)
+
+print("a)", a)
+print("b)", b)
+print("c)", c)
+print("d)", d)
+```
+
+Como comprobación, b) = d) + a) − (múltiplos de 35) = 1800 + 1286 − 257 = 2829.
+
+**Respuestas:** a) 1286, b) 2829, c) 1543, d) 1800
+
+## Ejercicio 15
+
+¿Cuántas permutaciones diferentes de 8 letras se pueden formar con 6 letras H idénticas y dos letras T idénticas?
+
+Es una permutación con elementos repetidos:
+
+$$\frac{8!}{6!\,2!} = \binom{8}{2}$$
+
+```{python}
+from math import factorial
+
+permutaciones = factorial(8) // (factorial(6) * factorial(2))
+print("Permutaciones:", permutaciones)
+```
+
+**Respuesta:** 28
+
+## Ejercicio 16
+
+Un niño tiene 2 canicas rojas, 5 amarillas y 3 verdes. ¿De cuántas maneras puede acomodarlas en una línea si:
+
+a)  las canicas del mismo color son indistinguibles?
+
+b)  todas las canicas tienen tamaños diferentes?
+
+En total hay $2 + 5 + 3 = 10$ canicas.
+
+- 
+
+  a)  Permutaciones con elementos repetidos: $\dfrac{10!}{2!\,5!\,3!}$
+
+- 
+
+  b)  Todas son distintas: $10!$
+
+```{python}
+from math import factorial
+
+a = factorial(10) // (factorial(2) * factorial(5) * factorial(3))
+b = factorial(10)
+
+print("a)", a)
+print("b)", b)
+```
+
+**Respuestas:** a) 2520, b) 3628800
+
+## Ejercicio 17
+
+¿De cuántas maneras diferentes puede terminar una carrera con 6 corredores? (Suponer que no hay empates.)
+
+Cada orden de llegada es una permutación de los 6 corredores: $6!$
+
+```{python}
+from math import factorial
+
+maneras = factorial(6)
+print("Maneras:", maneras)
+```
+
+**Respuesta:** 720
+
+## Ejercicio 18
+
+¿De cuántas maneras se pueden acomodar en un estante 3 novelas diferentes, 2 libros de matemáticas diferentes y 1 libro de biología, si:
+
+a)  los libros se pueden acomodar en cualquier orden?
+
+b)  los libros de matemáticas deben estar juntos y las novelas deben estar juntas?
+
+c)  los libros de matemáticas deben estar juntos pero los demás pueden ir en cualquier orden?
+
+- 
+
+  a)  Son 6 libros distintos: $6!$
+
+- 
+
+  b)  Se tratan como 3 bloques (novelas, matemáticas y biología), que se ordenan de $3!$ maneras; dentro del bloque de novelas hay $3!$ órdenes y dentro del de matemáticas $2!$: $3! \cdot 3! \cdot 2!$
+
+- 
+
+  c)  El bloque de matemáticas cuenta como 1 unidad junto con los otros 4 libros, es decir 5 unidades: $5! \cdot 2!$
+
+```{python}
+from math import factorial as f
+
+a = f(6)
+b = f(3) * f(3) * f(2)
+c = f(5) * f(2)
+
+print("a)", a)
+print("b)", b)
+print("c)", c)
+```
+
+**Respuestas:** a) 720, b) 72, c) 240
+
+## Ejercicio 19
+
+En una liga de béisbol de 9 equipos, ¿cuántos juegos se necesitan para completar el calendario si cada equipo juega 8 juegos con cada uno de los otros?
+
+Hay $\binom{9}{2}$ parejas de equipos, y cada pareja juega 8 juegos:
+
+$$8 \cdot \binom{9}{2}$$
+
+```{python}
+from math import comb
+
+juegos = 8 * comb(9, 2)
+print("Juegos necesarios:", juegos)
+```
+
+**Respuesta:** 288
+
+## Ejercicio 20
+
+¿Cuántos subconjuntos de 4 elementos que contengan la letra A se pueden formar con el conjunto $\{A, B, C, D, E, F, G\}$?
+
+Como A ya está elegida, faltan 3 elementos que se escogen entre las otras 6 letras:
+
+$$\binom{6}{3}$$
+
+```{python}
+from math import comb
+
+subconjuntos = comb(6, 3)
+print("Subconjuntos:", subconjuntos)
+```
+
+**Respuesta:** 20
+
+## Ejercicio 21
+
+Cinco personas solicitaron empleo en una tienda y solo se contratará a dos. ¿Cuántas parejas diferentes de personas podrían ser contratadas?
+
+El orden no importa, así que se usa una combinación:
+
+$$\binom{5}{2}$$
+
+```{python}
+from math import comb
+
+parejas = comb(5, 2)
+print("Parejas posibles:", parejas)
+```
+
+**Respuesta:** 10
+
+## Ejercicio 22
+
+¿De cuántas maneras se pueden elegir 4 CD de una caja de 10 CD?
+
+El orden no importa, así que se divide entre las $4!$ formas de ordenar los 4 discos elegidos:
+
+$$\frac{10 \cdot 9 \cdot 8 \cdot 7}{4!} = \binom{10}{4}$$
+
+```{python}
+from math import comb
+
+maneras = comb(10, 4)
+print("Maneras:", maneras)
+```
+
+**Respuesta:** 210
+
+## Ejercicio 23
+
+¿Cuántas palabras se pueden formar usando exactamente 5 letras A, 5 letras B y 5 letras C, si las primeras 5 letras no pueden ser A, las segundas 5 no pueden ser B y las terceras 5 no pueden ser C?
+
+*Pista: agrupar las formas según el número de B en el primer grupo.*
+
+Sea $k$ el número de B en el primer grupo (que solo tiene B y C), por lo que tiene $5-k$ letras C. El segundo grupo solo tiene A y C, y el tercero solo A y B. Las B que faltan ($5-k$) deben ir en el tercer grupo, así que el tercer grupo tiene $5-k$ B y $k$ A. Las A que faltan ($5-k$) van en el segundo grupo, que tiene entonces $k$ C. Con eso, cada grupo queda con una composición determinada y se ordena de $\binom{5}{k}$ maneras:
+
+$$\sum_{k=0}^{5} \binom{5}{k}^3$$
+
+```{python}
+from math import comb
+
+total = sum(comb(5, k)**3 for k in range(6))
+print("Palabras:", total)
+```
+
+**Respuesta:** 2252
+
+## Ejercicio 24
+
+El Día Nacional de No Espiar se celebra este año en la sede de KAOS. Asisten 11 agentes de Control y 14 agentes de KAOS.
+
+a)  ¿De cuántas maneras se puede elegir un equipo de 7 agentes si 2 miembros deben ser de Control y 5 de KAOS?
+
+b)  ¿De cuántas maneras se puede elegir un equipo de 7 agentes si al menos 1 miembro debe ser de Control?
+
+- 
+
+  a)  Se eligen 2 de los 11 agentes de Control y 5 de los 14 de KAOS: $\binom{11}{2}\binom{14}{5}$
+
+- 
+
+  b)  Se cuentan todos los equipos posibles y se restan los que no tienen ningún agente de Control (todos de KAOS): $\binom{25}{7} - \binom{14}{7}$
+
+```{python}
+from math import comb
+
+a = comb(11, 2) * comb(14, 5)
+b = comb(25, 7) - comb(14, 7)
+
+print("a)", a)
+print("b)", b)
+```
+
+**Respuestas:** a) 110110, b) 477268
+
+## Ejercicio 25
+
+Hay nueve posiciones diferentes en un equipo de béisbol. Si el equipo tiene 16 jugadores, ¿cuántas alineaciones diferentes puede formar?
+
+Los juegos de béisbol constan de nueve entradas. Un equipo quiere cambiar su alineación en cada entrada. Si ningún juego va a entradas extra y una temporada consta de 155 juegos, ¿cuántas temporadas completas puede jugar el equipo sin repetir alineación?
+
+- 
+
+  a)  Importa qué jugador ocupa cada posición, así que se usan permutaciones de 16 jugadores tomados de 9 en 9: $P(16,9)$
+
+- 
+
+  b)  Cada temporada usa $155 \cdot 9$ alineaciones. Se divide el total de alineaciones entre las que se usan por temporada y se toma la parte entera, porque solo cuentan las temporadas completas.
+
+```{python}
+from math import perm
+
+alineaciones = perm(16, 9)
+por_temporada = 155 * 9
+temporadas = alineaciones // por_temporada
+
+print("a)", alineaciones)
+print("b)", temporadas)
+```
+
+**Respuestas:** a) 4151347200, b) 2975876
+
+## Ejercicio 26
+
+Una baraja estándar tiene cuatro palos (tréboles, diamantes, corazones y espadas) con 13 cartas cada uno, para un total de 52 cartas. ¿Cuántas manos de 7 cartas constan de exactamente 4 corazones y 2 tréboles?
+
+La mano tiene 7 cartas: 4 corazones, 2 tréboles y 1 carta más que no puede ser ni corazón ni trébol, es decir, debe ser de diamantes o espadas (26 cartas):
+
+$$\binom{13}{4}\binom{13}{2}\binom{26}{1}$$
+
+```{python}
+from math import comb
+
+manos = comb(13, 4) * comb(13, 2) * comb(26, 1)
+print("Manos:", manos)
+```
+
+**Respuesta:** 1450020
+
+## Ejercicio 27
+
+¿De cuántas maneras puede una persona invitar a 4 de sus 14 amigos más cercanos a una cena?
+
+El orden de los invitados no importa, así que se usa una combinación:
+
+$$\binom{14}{4}$$
+
+```{python}
+from math import comb
+
+maneras = comb(14, 4)
+print("Maneras:", maneras)
+```
+
+**Respuesta:** 1001
+
+## Ejercicio 28
+
+Una empresa recibió un envío de 39 impresoras láser, de las cuales 6 son defectuosas. Se seleccionan 3 impresoras para usarlas en la sala de copiado.
+
+a)  ¿Cuántas selecciones se pueden hacer?
+
+b)  ¿Cuántas de estas selecciones no contendrán impresoras defectuosas?
+
+- 
+
+  a)  Se eligen 3 de las 39 impresoras: $\binom{39}{3}$
+
+- 
+
+  b)  Sin defectuosas, se eligen 3 de las $39 - 6 = 33$ impresoras buenas: $\binom{33}{3}$
+
+```{python}
+from math import comb
+
+a = comb(39, 3)
+b = comb(33, 3)
+
+print("a)", a)
+print("b)", b)
+```
+
+**Respuestas:** a) 9139, b) 5456
+
+## Ejercicio 29
+
+En una baraja estándar de 52 cartas, ¿cuántas manos de 5 cartas constan de exactamente 2 reyes y 2 reinas?
+
+La mano lleva 2 de los 4 reyes, 2 de las 4 reinas y 1 carta más que no sea rey ni reina ($52 - 8 = 44$ cartas):
+
+$$\binom{4}{2}\binom{4}{2}\binom{44}{1}$$
+
+```{python}
+from math import comb
+
+manos = comb(4, 2) * comb(4, 2) * comb(44, 1)
+print("Manos:", manos)
+```
+
+**Respuesta:** 1584
+
+## Ejercicio 30
+
+Una pizzería ofrece 16 ingredientes diferentes. ¿Cuántas pizzas de 3 ingredientes son posibles?
+
+El orden de los ingredientes no importa, así que se usa una combinación:
+
+$$\binom{16}{3}$$
+
+```{python}
+from math import comb
+
+pizzas = comb(16, 3)
+print("Pizzas posibles:", pizzas)
+```
+
+**Respuesta:** 560
+
+## Ejercicio 31
+
+Una computadora imprime subconjuntos de un conjunto de 3 elementos (posiblemente incluyendo el conjunto vacío).
+
+a)  ¿Cuántos conjuntos como mínimo deben imprimirse para estar seguros de tener al menos 3 subconjuntos idénticos en la lista?
+
+b)  ¿Cuántos subconjuntos idénticos como mínimo se imprimen si hay 33 subconjuntos en la lista?
+
+Un conjunto de 3 elementos tiene $2^3 = 8$ subconjuntos distintos (las "casillas" del principio del palomar).
+
+- 
+
+  a)  Con $2 \cdot 8 = 16$ impresos podrían tenerse exactamente 2 de cada uno, sin llegar a 3. Con uno más ya hay 3 idénticos: $2 \cdot 8 + 1$
+
+- 
+
+  b)  Por el principio del palomar, al menos uno se repite $\left\lceil \dfrac{33}{8} \right\rceil$ veces.
+
+```{python}
+from math import ceil
+
+subconjuntos = 2**3
+
+a = 2 * subconjuntos + 1
+b = ceil(33 / subconjuntos)
+
+print("a)", a)
+print("b)", b)
+```
+
+**Respuestas:** a) 17, b) 5
+
+## Ejercicio 32
+
+a)  Entre 43 personas, ¿al menos cuántas nacieron en el mismo mes?
+
+b)  Suponiendo que nadie nació el 29 de febrero, ¿cuántas personas deben seleccionarse para garantizar que al menos 7 nacieron el mismo día, sin considerar el año?
+
+Se usa el principio del palomar.
+
+- 
+
+  a)  Hay 12 meses (casillas), así que al menos una casilla tiene $\left\lceil \dfrac{43}{12} \right\rceil$ personas.
+
+- 
+
+  b)  Hay 365 días posibles. Con $6 \cdot 365 = 2190$ personas podría haber exactamente 6 por día; con una más, algún día llega a 7: $6 \cdot 365 + 1$
+
+```{python}
+from math import ceil
+
+a = ceil(43 / 12)
+b = 6 * 365 + 1
+
+print("a)", a)
+print("b)", b)
+```
+
+**Respuestas:** a) 4, b) 2191
+
+## Ejercicio 33
+
+Un recipiente contiene 9 bolas rojas y 9 bolas azules. Una mujer selecciona bolas al azar sin mirarlas.
+
+a)  ¿Cuántas bolas debe seleccionar (como mínimo) para estar segura de tener al menos tres bolas azules?
+
+b)  ¿Cuántas bolas debe seleccionar (como mínimo) para estar segura de tener al menos tres bolas del mismo color?
+
+Se analiza el peor caso posible.
+
+- 
+
+  a)  En el peor caso saca primero las 9 rojas; después necesita 3 azules: $9 + 3$
+
+- 
+
+  b)  En el peor caso saca 2 de cada color sin llegar a 3 iguales ($2 + 2 = 4$); la siguiente bola completa tres del mismo color: $2 + 2 + 1$
+
+```{python}
+rojas = 9
+
+a = rojas + 3
+b = 2 * 2 + 1
+
+print("a)", a)
+print("b)", b)
+```
+
+**Respuestas:** a) 12, b) 5
+
+## Ejercicio 34
+
+Suponer que $N(A) = 30$, $N(B) = 20$ y $N(A \cap B) = 6$. ¿Cuántos elementos hay en $A \cup B$?
+
+Por el principio de inclusión-exclusión:
+
+$$N(A \cup B) = N(A) + N(B) - N(A \cap B)$$
+
+```{python}
+n_a = 30
+n_b = 20
+n_interseccion = 6
+
+union = n_a + n_b - n_interseccion
+print("Elementos en A ∪ B:", union)
+```
+
+**Respuesta:** 44
+
+## Ejercicio 35
+
+Suponer que $N(A) = 100$, $N(B) = 200$, $N(C) = 300$, $N(A \cap B) = 10$, $N(A \cap C) = 15$, $N(B \cap C) = 20$ y $N(A \cap B \cap C) = 5$. Calcular $N(A \cup B \cup C)$.
+
+Por el principio de inclusión-exclusión para tres conjuntos:
+
+$$N(A \cup B \cup C) = N(A) + N(B) + N(C) - N(A \cap B) - N(A \cap C) - N(B \cap C) + N(A \cap B \cap C)$$
+
+```{python}
+n_a, n_b, n_c = 100, 200, 300
+n_ab, n_ac, n_bc = 10, 15, 20
+n_abc = 5
+
+union = n_a + n_b + n_c - n_ab - n_ac - n_bc + n_abc
+print("N(A ∪ B ∪ C):", union)
+```
+
+**Respuesta:** 560
+
+## Ejercicio 36
+
+En una muestra aleatoria de 330 personas se encontró que a 120 les gusta la comida italiana, a 210 la comida mexicana y a 220 la comida americana. Si a 60 les gustan la italiana y la mexicana, a 75 la italiana y la americana, y a 100 la mexicana y la americana, ¿a cuántas personas les gustan las tres?
+
+Se supone que a cada persona de la muestra le gusta al menos uno de los tres tipos de comida, así que la unión es 330. Por inclusión-exclusión:
+
+$$330 = 120 + 210 + 220 - 60 - 75 - 100 + x$$
+
+donde $x$ es el número de personas a las que les gustan las tres. Despejando:
+
+$$x = 330 - (120 + 210 + 220) + (60 + 75 + 100)$$
+
+```{python}
+total = 330
+italiana, mexicana, americana = 120, 210, 220
+im, ia, ma = 60, 75, 100
+
+x = total - (italiana + mexicana + americana) + (im + ia + ma)
+print("Les gustan las tres:", x)
+```
+
+**Respuesta:** 15
+
+## Ejercicio 37
+
+¿Cuántos elementos hay en la unión de cuatro conjuntos si cada uno tiene 98 elementos, cada par de conjuntos comparte 49 elementos, cada tripleta de conjuntos comparte 21 elementos y hay 7 elementos en los cuatro conjuntos?
+
+Por inclusión-exclusión para cuatro conjuntos hay $\binom{4}{1} = 4$ conjuntos, $\binom{4}{2} = 6$ pares, $\binom{4}{3} = 4$ tripletas y $\binom{4}{4} = 1$ intersección de los cuatro:
+
+$$4 \cdot 98 - 6 \cdot 49 + 4 \cdot 21 - 7$$
+
+```{python}
+from math import comb
+
+union = (comb(4, 1) * 98
+         - comb(4, 2) * 49
+         + comb(4, 3) * 21
+         - comb(4, 4) * 7)
+
+print("Elementos en la unión:", union)
+```
+
+**Respuesta:** 175
+
+## Ejercicio 38
+
+Uno de los sonetos de Shakespeare tiene un verbo en 11 de sus 16 versos, un adjetivo en 10 versos y ambos en 6 versos.
+
+a)  ¿Cuántos versos tienen un verbo pero no un adjetivo?
+
+b)  ¿Cuántos versos tienen un adjetivo pero no un verbo?
+
+c)  ¿Cuántos versos no tienen ni adjetivo ni verbo?
+
+- 
+
+  a)  Solo verbo: $11 - 6$
+
+- 
+
+  b)  Solo adjetivo: $10 - 6$
+
+- 
+
+  c)  Los versos con verbo o adjetivo son $11 + 10 - 6 = 15$, así que los que no tienen ninguno son $16 - 15$
+
+```{python}
+total = 16
+verbo = 11
+adjetivo = 10
+ambos = 6
+
+solo_verbo = verbo - ambos
+solo_adjetivo = adjetivo - ambos
+ninguno = total - (verbo + adjetivo - ambos)
+
+print("a)", solo_verbo)
+print("b)", solo_adjetivo)
+print("c)", ninguno)
+```
+
+**Respuestas:** a) 5, b) 4, c) 1
+
+## Ejercicio 39
+
+En el diagrama de Venn de los conjuntos $A$, $B$ y $C$, cada región tiene el siguiente número de elementos:
+
+| Región                     | Elementos |
+|----------------------------|-----------|
+| Solo $A$                   | 16        |
+| Solo $B$                   | 14        |
+| Solo $C$                   | 18        |
+| $A \cap B$ (sin $C$)       | 14        |
+| $A \cap C$ (sin $B$)       | 18        |
+| $B \cap C$ (sin $A$)       | 8         |
+| $A \cap B \cap C$          | 19        |
+| Fuera de los tres (en $U$) | 13        |
+
+¿Cuántos elementos hay en cada uno de los siguientes conjuntos?
+
+$A$, $B$, $C$, $U$, $A \cap B \cap \overline{C}$ y $B \cap \overline{(A \cup C)}$
+
+Cada conjunto es la suma de las regiones que contiene:
+
+- $A$: solo $A$ + $A \cap B$ + $A \cap C$ + $A \cap B \cap C$
+- $B$: solo $B$ + $A \cap B$ + $B \cap C$ + $A \cap B \cap C$
+- $C$: solo $C$ + $A \cap C$ + $B \cap C$ + $A \cap B \cap C$
+- $U$: todas las regiones, incluyendo las de afuera
+- $A \cap B \cap \overline{C}$: la región de $A \cap B$ que no está en $C$
+- $B \cap \overline{(A \cup C)}$: los elementos que están solo en $B$
+
+```{python}
+solo_a, solo_b, solo_c = 16, 14, 18
+ab, ac, bc = 14, 18, 8
+abc = 19
+fuera = 13
+
+A = solo_a + ab + ac + abc
+B = solo_b + ab + bc + abc
+C = solo_c + ac + bc + abc
+U = solo_a + solo_b + solo_c + ab + ac + bc + abc + fuera
+a_b_no_c = ab
+b_no_a_no_c = solo_b
+
+print("A:", A)
+print("B:", B)
+print("C:", C)
+print("U:", U)
+print("A ∩ B ∩ C':", a_b_no_c)
+print("B ∩ (A ∪ C)':", b_no_a_no_c)
+```
+
+**Respuestas:** $A$ = 67, $B$ = 55, $C$ = 63, $U$ = 120, $A \cap B \cap \overline{C}$ = 14, $B \cap \overline{(A \cup C)}$ = 14
+
+## Ejercicio 40
+
+En una universidad hay 341 estudiantes que han tomado un curso de cálculo, 220 que han tomado un curso de matemáticas discretas y 109 que han tomado un curso de ambos. ¿Cuántos estudiantes han tomado un curso de cálculo o de matemáticas discretas?
+
+Por inclusión-exclusión, se restan los 109 que se contaron dos veces:
+
+$$341 + 220 - 109$$
+
+```{python}
+calculo = 341
+discretas = 220
+ambos = 109
+
+total = calculo + discretas - ambos
+print("Estudiantes en cálculo o discretas:", total)
+```
+
+**Respuesta:** 452
+
+## Ejercicio 41
+
+Una empresa realizó una encuesta de mercado entre estudiantes universitarios y encontró que 202 tienen una bicicleta y 73 tienen un auto. Si 27 de los encuestados tienen tanto auto como bicicleta, ¿cuántos de los entrevistados tienen un auto o una bicicleta?
+
+Por inclusión-exclusión, se restan los 27 que se contaron dos veces:
+
+$$202 + 73 - 27$$
+
+```{python}
+bicicleta = 202
+auto = 73
+ambos = 27
+
+total = bicicleta + auto - ambos
+print("Tienen auto o bicicleta:", total)
+```
+
+**Respuesta:** 248
+
+## Ejercicio 42
+
+Una empresa realizó una encuesta de mercado entre sus clientes y encontró que 167 tienen un iPhone y 81 tienen un iPad. Si 25 clientes tienen tanto un iPhone como un iPad, ¿cuántos de los entrevistados tienen un iPhone o un iPad?
+
+Por inclusión-exclusión, se restan los 25 que se contaron dos veces:
+
+$$167 + 81 - 25$$
+
+```{python}
+iphone = 167
+ipad = 81
+ambos = 25
+
+total = iphone + ipad - ambos
+print("Tienen iPhone o iPad:", total)
+```
+
+**Respuesta:** 223
+
+## Ejercicio 43
+
+De los 1084 biólogos de una empresa de biotecnología, 268 estudian la producción de insulina y 64 estudian la guerra biológica. Si 25 estudian tanto la producción de insulina como la guerra biológica, ¿cuántos biólogos no estudian ninguno de estos temas?
+
+Primero se cuentan los que estudian al menos uno de los dos temas (restando los 25 que se contaron dos veces) y ese número se resta del total:
+
+$$1084 - (268 + 64 - 25)$$
+
+```{python}
+total = 1084
+insulina = 268
+guerra = 64
+ambos = 25
+
+al_menos_uno = insulina + guerra - ambos
+ninguno = total - al_menos_uno
+
+print("Estudian alguno de los dos:", al_menos_uno)
+print("No estudian ninguno:", ninguno)
+```
+
+**Respuesta:** 777
+
+## Ejercicio 44
+
+En cierta clase hay un total de 29 estudiantes de la especialidad de matemáticas, 21 de filosofía y 6 estudiantes con doble especialidad en matemáticas y filosofía. Suponer que hay 520 estudiantes en toda la clase.
+
+a)  ¿Cuántos no estudian ninguna de estas dos especialidades?
+
+b)  ¿Cuántos estudiantes estudian solo matemáticas?
+
+Los 29 de matemáticas y los 21 de filosofía incluyen a los 6 con doble especialidad.
+
+- 
+
+  a)  Estudian al menos una especialidad $29 + 21 - 6$ estudiantes, y el resto no estudia ninguna: $520 - (29 + 21 - 6)$
+
+- 
+
+  b)  Solo matemáticas: $29 - 6$
+
+```{python}
+total = 520
+matematicas = 29
+filosofia = 21
+ambas = 6
+
+ninguna = total - (matematicas + filosofia - ambas)
+solo_matematicas = matematicas - ambas
+
+print("a)", ninguna)
+print("b)", solo_matematicas)
+```
+
+**Respuestas:** a) 476, b) 23
+
+## Ejercicio 45
+
+Una empresa realizó una encuesta de mercado entre familias con niños pequeños y encontró que 96 familias tienen un Nintendo DS y 215 familias tienen un Nintendo Wii. Si 22 tienen un Wii y un DS, ¿cuántas tienen un Wii o un DS, pero no ambos?
+
+Se cuentan solo las que tienen uno de los dos, quitando a las 22 que tienen ambos de cada grupo:
+
+$$(96 - 22) + (215 - 22)$$
+
+```{python}
+ds = 96
+wii = 215
+ambos = 22
+
+solo_ds = ds - ambos
+solo_wii = wii - ambos
+
+uno_pero_no_ambos = solo_ds + solo_wii
+print("Tienen DS o Wii, pero no ambos:", uno_pero_no_ambos)
+```
+
+**Respuesta:** 267
+
+## Ejercicio 46
+
+Una encuesta a 1000 empleados de una empresa reveló que a 228 les gusta la música rock, a 366 el pop, a 124 el jazz, a 148 el pop y el rock, a 66 el jazz y el rock, a 32 el pop y el jazz, y a 24 empleados les gustan los tres géneros.
+
+a)  ¿A cuántos empleados no les gusta el jazz, el pop ni el rock?
+
+b)  ¿A cuántos empleados les gusta el pop pero no el jazz?
+
+- 
+
+  a)  Se calcula la unión por inclusión-exclusión y se resta del total: $$1000 - (228 + 366 + 124 - 148 - 66 - 32 + 24)$$
+
+- 
+
+  b)  Pop pero no jazz: a los que les gusta el pop se les quitan los que también les gusta el jazz (pop y jazz): $366 - 32$
+
+```{python}
+total = 1000
+rock, pop, jazz = 228, 366, 124
+pop_rock, jazz_rock, pop_jazz = 148, 66, 32
+los_tres = 24
+
+union = rock + pop + jazz - pop_rock - jazz_rock - pop_jazz + los_tres
+ninguno = total - union
+pop_sin_jazz = pop - pop_jazz
+
+print("Unión:", union)
+print("a)", ninguno)
+print("b)", pop_sin_jazz)
+```
+
+**Respuestas:** a) 504, b) 334
+
+## Ejercicio 47
+
+Una empresa realizó una encuesta a 1000 inversionistas y encontró que 625 reciben el boletín de la empresa por correo postal, 472 reciben la copia electrónica del boletín en su correo electrónico y 309 reciben tanto la versión en papel como la electrónica.
+
+a)  ¿Cuántos inversionistas no reciben el boletín en absoluto?
+
+b)  ¿Cuántos inversionistas reciben solo la versión electrónica?
+
+- 
+
+  a)  Reciben al menos una versión $625 + 472 - 309$ inversionistas, y el resto no recibe ninguna: $1000 - (625 + 472 - 309)$
+
+- 
+
+  b)  Solo electrónica: $472 - 309$
+
+```{python}
+total = 1000
+papel = 625
+electronica = 472
+ambas = 309
+
+ninguna = total - (papel + electronica - ambas)
+solo_electronica = electronica - ambas
+
+print("a)", ninguna)
+print("b)", solo_electronica)
+```
+
+**Respuestas:** a) 212, b) 163
+
+## Ejercicio 48
+
+Contar el número de funciones $\varphi : \{-3, -2, \ldots, 2\} \to \{-3, -2, \ldots, 2\}$ tales que:
+
+i)  $\varphi$ es inyectiva (uno a uno) y $\varphi(-1) = 0$.
+
+ii) $\varphi$ es inyectiva (uno a uno) y $\varphi(-1) \neq 0$.
+
+El conjunto tiene 6 elementos, y una función inyectiva de un conjunto de 6 elementos en sí mismo es una permutación, así que hay $6! = 720$ funciones inyectivas en total.
+
+- 
+
+  i)  Si $\varphi(-1) = 0$ queda fijo, los otros 5 elementos se asignan de forma inyectiva a los 5 valores restantes: $5!$
+
+- 
+
+  ii) Del total de inyectivas se restan las que cumplen $\varphi(-1) = 0$: $6! - 5!$
+
+```{python}
+from math import factorial
+
+i = factorial(5)
+ii = factorial(6) - factorial(5)
+
+print("i)", i)
+print("ii)", ii)
+```
+
+**Respuestas:** i) 120, ii) 600
+
+## Ejercicio 49
+
+Un código secreto para la bóveda de un banco consiste en 3 letras, luego 4 dígitos y luego 4 letras más (11 posiciones en total: 7 letras y 4 dígitos).
+
+a)  ¿Cuántos códigos diferentes son posibles?
+
+b)  ¿Cuántos códigos son posibles si no se permite repetir letras ni dígitos?
+
+c)  ¿Cuántos códigos son posibles si no se permiten repeticiones, la primera letra debe ser 'P' y el cuarto dígito debe ser '4'?
+
+d)  Si se ingresa un código incorrecto, la bóveda se bloquea y suena la alarma. Suponiendo que se permiten letras y dígitos repetidos, ¿cuál es la probabilidad de que un ladrón abra la bóveda si no tiene conocimiento previo del código secreto?
+
+- 
+
+  a)  Cada letra tiene 26 opciones y cada dígito 10: $26^7 \cdot 10^4$
+
+- 
+
+  b)  Sin repeticiones se usan permutaciones, por separado para las letras y los dígitos: $P(26,7) \cdot P(10,4)$
+
+- 
+
+  c)  La primera letra ('P') y el cuarto dígito ('4') quedan fijos. Las otras 6 letras se eligen entre las 25 restantes y los otros 3 dígitos entre los 9 restantes: $P(25,6) \cdot P(9,3)$
+
+- 
+
+  d)  El ladrón solo tiene un intento y un único código es correcto, entre todos los posibles del inciso a): $\dfrac{1}{26^7 \cdot 10^4}$
+
+```{python}
+from math import perm
+from fractions import Fraction
+
+a = 26**7 * 10**4
+b = perm(26, 7) * perm(10, 4)
+c = perm(25, 6) * perm(9, 3)
+d = Fraction(1, a)
+
+print("a)", a)
+print("b)", b)
+print("c)", c)
+print("d)", d)
+```
+
+**Respuestas:** a) 80318101760000, b) 16709172480000, c) 64266048000, d) 1/80318101760000
+
+## Ejercicio 50
+
+Una secuencia de ADN se puede representar como una cadena de las letras ACTG (abreviatura de adenina, citosina, guanina y timina).
+
+a)  ¿Cuántas secuencias de ADN tienen exactamente 21 letras?
+
+b)  Dada una secuencia de ADN de longitud 21, ¿cuántas mutaciones de una sola letra son posibles?
+
+c)  Dada una secuencia de ADN de longitud 21, ¿cuántas mutaciones de dos letras son posibles?
+
+- 
+
+  a)  Cada posición tiene 4 opciones: $4^{21}$
+
+- 
+
+  b)  Se elige la posición que cambia (21 opciones) y se cambia por una de las otras 3 letras: $21 \cdot 3$
+
+- 
+
+  c)  Se eligen las 2 posiciones que cambian, $\binom{21}{2}$, y cada una se cambia por una de las otras 3 letras: $\binom{21}{2} \cdot 3^2$
+
+```{python}
+from math import comb
+
+a = 4**21
+b = 21 * 3
+c = comb(21, 2) * 3**2
+
+print("a)", a)
+print("b)", b)
+print("c)", c)
+```
+
+**Respuestas:** a) 4398046511104, b) 63, c) 1890
